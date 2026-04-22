@@ -319,6 +319,9 @@ a{color:inherit;text-decoration:none}
       <div class="nav-section nav-label">Planejamento</div>
       <div class="nav-item" data-route="budgets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="nav-label">Orçamentos</span></div>
       <div class="nav-item" data-route="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span class="nav-label">Metas</span></div>
+      <div class="nav-item" data-route="investments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-label">Investimentos</span></div>
+      <div class="nav-item" data-route="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-label">Cartões</span></div>
+      <div class="nav-item" data-route="company"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><span class="nav-label">Empresa</span></div>
       <div class="nav-item" data-route="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span class="nav-label">Projeção</span></div>
 
       <div class="nav-section nav-label">Configurações</div>
@@ -367,7 +370,7 @@ a{color:inherit;text-decoration:none}
         <div class="field"><label class="label">Valor (R$)</label><input class="input" type="number" name="amount" step="0.01" min="0.01" required /></div>
         <div class="field"><label class="label">Data</label><input class="input" type="date" name="date" required /></div>
         <div class="field"><label class="label">Categoria</label><select class="select" name="category_id" required></select></div>
-        <div class="field"><label class="label">Pagamento</label><select class="select" name="payment_method"><option value="">Opcional</option><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito</option><option>Boleto</option><option>Transferência</option></select></div>
+        <div class="field"><label class="label">Pagamento</label><select class="select" name="payment_method"><option value="">Opcional</option><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Cartão de crédito</option><option>Boleto</option><option>Transferência</option></select></div>
         <div class="field" style="grid-column:span 2"><label class="label">Observações</label><textarea class="textarea" name="notes" rows="2" maxlength="500"></textarea></div>
       </div>
       <div class="flex gap-2" style="justify-content:flex-end;margin-top:6px">
@@ -386,7 +389,10 @@ a{color:inherit;text-decoration:none}
         <div class="tab active" data-cat-type="expense">Despesa</div>
         <div class="tab" data-cat-type="income">Receita</div>
       </div>
-      <div class="field"><label class="label">Nome</label><input class="input" name="name" required maxlength="40" /></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label class="label">Nome</label><input class="input" name="name" required maxlength="40" /></div>
+        <div class="field"><label class="label">Grupo</label><select class="select" name="group"><option value="Pessoal">Pessoal</option><option value="Empresa">Empresa</option></select></div>
+      </div>
       <div class="field"><label class="label">Cor</label><div class="color-grid" id="color-grid"></div></div>
       <div class="flex gap-2" style="justify-content:flex-end;margin-top:6px">
         <button type="button" class="btn" onclick="closeModal('modal-cat')">Cancelar</button>
@@ -437,6 +443,49 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
+<div class="modal-bg" id="modal-investment">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="inv-modal-title">Novo investimento</div><button class="icon-btn" onclick="closeModal('modal-investment')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <form class="modal-body" id="form-investment">
+      <input type="hidden" name="id" />
+      <p class="card-sub mb-3" style="font-size:12px">Inclua o que você já tem guardado (saldo inicial) ou registre novos aportes. O total entra como Patrimônio no Dashboard.</p>
+      <div class="field"><label class="label">Nome / instituição</label><input class="input" name="name" required maxlength="60" placeholder="Ex: CDB Banco X, Tesouro Direto, Ações..." /></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label class="label">Valor acumulado (R$)</label><input class="input" type="number" name="amount" step="0.01" min="0" required placeholder="O quanto está guardado" /></div>
+        <div class="field"><label class="label">Tipo</label><select class="select" name="kind"><option>Renda fixa</option><option>Renda variável</option><option>Poupança</option><option>Tesouro Direto</option><option>Fundos</option><option>Cripto</option><option>Previdência</option><option>Outros</option></select></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label class="label">Rendimento estimado a.a (%)</label><input class="input" type="number" name="rate" step="0.01" min="0" placeholder="Opcional, ex: 12" /></div>
+        <div class="field"><label class="label">Data</label><input class="input" type="date" name="date" /></div>
+      </div>
+      <div class="field"><label class="label">Cor</label><div class="color-grid" id="inv-color-grid"></div></div>
+      <div class="field"><label class="label">Observações</label><textarea class="textarea" name="notes" rows="2" maxlength="300"></textarea></div>
+      <div class="flex gap-2" style="justify-content:flex-end;margin-top:6px">
+        <button type="button" class="btn" onclick="closeModal('modal-investment')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-card-payment">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title">Pagar fatura do cartão</div><button class="icon-btn" onclick="closeModal('modal-card-payment')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <form class="modal-body" id="form-card-payment">
+      <p class="card-sub mb-3" style="font-size:12px">Registra uma despesa marcada como "Pagamento de cartão" referente ao mês selecionado.</p>
+      <div class="field"><label class="label">Descrição</label><input class="input" name="description" required value="Pagamento fatura cartão" /></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label class="label">Valor (R$)</label><input class="input" type="number" name="amount" step="0.01" min="0.01" required /></div>
+        <div class="field"><label class="label">Data</label><input class="input" type="date" name="date" required /></div>
+      </div>
+      <div class="flex gap-2" style="justify-content:flex-end">
+        <button type="button" class="btn" onclick="closeModal('modal-card-payment')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar pagamento</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toasts"></div>
 
 <script>
@@ -447,20 +496,32 @@ a{color:inherit;text-decoration:none}
 const COLORS = ["#3b82f6","#10b981","#f97316","#ef4444","#8b5cf6","#ec4899","#14b8a6","#eab308","#06b6d4","#a855f7","#64748b","#6366f1"];
 
 const DEFAULT_CATEGORIES = [
-  {name:"Salário",type:"income",color:"#10b981"},
-  {name:"Freelance",type:"income",color:"#06b6d4"},
-  {name:"Investimentos",type:"income",color:"#8b5cf6"},
-  {name:"Outras receitas",type:"income",color:"#64748b"},
-  {name:"Moradia",type:"expense",color:"#ef4444"},
-  {name:"Alimentação",type:"expense",color:"#f97316"},
-  {name:"Transporte",type:"expense",color:"#eab308"},
-  {name:"Saúde",type:"expense",color:"#ec4899"},
-  {name:"Educação",type:"expense",color:"#3b82f6"},
-  {name:"Lazer",type:"expense",color:"#a855f7"},
-  {name:"Compras",type:"expense",color:"#14b8a6"},
-  {name:"Contas",type:"expense",color:"#6366f1"},
-  {name:"Outras despesas",type:"expense",color:"#64748b"},
+  // Receitas
+  {name:"Salário",type:"income",color:"#10b981",group:"Pessoal"},
+  {name:"Freelance",type:"income",color:"#06b6d4",group:"Pessoal"},
+  {name:"Rendimento de investimentos",type:"income",color:"#8b5cf6",group:"Pessoal"},
+  {name:"Faturamento empresa",type:"income",color:"#0ea5e9",group:"Empresa"},
+  {name:"Outras receitas",type:"income",color:"#64748b",group:"Pessoal"},
+  // Despesas pessoais
+  {name:"Moradia",type:"expense",color:"#ef4444",group:"Pessoal"},
+  {name:"Alimentação",type:"expense",color:"#f97316",group:"Pessoal"},
+  {name:"Transporte",type:"expense",color:"#eab308",group:"Pessoal"},
+  {name:"Saúde",type:"expense",color:"#ec4899",group:"Pessoal"},
+  {name:"Educação",type:"expense",color:"#3b82f6",group:"Pessoal"},
+  {name:"Lazer",type:"expense",color:"#a855f7",group:"Pessoal"},
+  {name:"Compras",type:"expense",color:"#14b8a6",group:"Pessoal"},
+  {name:"Contas (água, luz, internet)",type:"expense",color:"#6366f1",group:"Pessoal"},
+  {name:"Cartão de crédito",type:"expense",color:"#dc2626",group:"Pessoal"},
+  // Despesas empresa
+  {name:"Impostos",type:"expense",color:"#7c2d12",group:"Empresa"},
+  {name:"Funcionários",type:"expense",color:"#9333ea",group:"Empresa"},
+  {name:"Combustíveis",type:"expense",color:"#b45309",group:"Empresa"},
+  {name:"Outras despesas empresa",type:"expense",color:"#475569",group:"Empresa"},
+  {name:"Outras despesas",type:"expense",color:"#64748b",group:"Pessoal"},
 ];
+
+const PAYMENT_METHODS = ["Dinheiro","Pix","Débito","Crédito","Boleto","Transferência","Cartão de crédito"];
+const CATEGORY_GROUPS = ["Pessoal","Empresa"];
 
 /* ============== STORAGE ============== */
 const KEY_USERS = "finzo_users";
@@ -476,9 +537,12 @@ let state = {
   route:"dashboard",
   txType:"expense",
   catType:"expense",
+  catGroup:"Pessoal",
   catColor:COLORS[0],
   goalColor:COLORS[0],
+  invColor:COLORS[0],
   calMonth:new Date(),
+  filterMonth:new Date(), // filtro global mês a mês
   reportRange:6,
   charts:{},
 };
@@ -506,6 +570,7 @@ async function signUp(name,email,password){
   save(userKey(id,"transactions"), []);
   save(userKey(id,"budgets"), []);
   save(userKey(id,"goals"), []);
+  save(userKey(id,"investments"), []);
   return id;
 }
 
@@ -545,7 +610,21 @@ const data = {
   setBudgets:(v)=>save(userKey(state.user.id,"budgets"),v),
   goals:()=>load(userKey(state.user.id,"goals"),[]),
   setGoals:(v)=>save(userKey(state.user.id,"goals"),v),
+  investments:()=>load(userKey(state.user.id,"investments"),[]),
+  setInvestments:(v)=>save(userKey(state.user.id,"investments"),v),
 };
+
+// Migração automática: usuários antigos sem o campo "group" nas categorias
+function ensureCategoryGroups(){
+  const cats = data.cats();
+  let changed = false;
+  cats.forEach(c=>{ if(!c.group){ c.group="Pessoal"; changed=true; } });
+  if(changed) data.setCats(cats);
+  // Cria storage de investments se não existir
+  if(localStorage.getItem(userKey(state.user.id,"investments"))===null){
+    save(userKey(state.user.id,"investments"), []);
+  }
+}
 
 const fmtMoney = v => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(v||0);
 const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
@@ -559,6 +638,47 @@ function sumBy(arr, type){return arr.filter(t=>t.type===type).reduce((s,t)=>s+Nu
 function inMonth(t, d){
   const td = parseISO(t.transaction_date);
   return td.getFullYear()===d.getFullYear() && td.getMonth()===d.getMonth();
+}
+
+// Lista de meses disponíveis (24 últimos meses + 6 futuros) para selector
+function monthOptions(){
+  const out = [];
+  const now = new Date();
+  for(let i=-24;i<=6;i++){
+    const d = new Date(now.getFullYear(), now.getMonth()+i, 1);
+    out.push({value:monthKey(d), label:d.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}), date:d});
+  }
+  return out.reverse();
+}
+
+// HTML do filtro de mês (usado em várias páginas)
+function monthFilterHtml(id="month-filter"){
+  const cur = monthKey(state.filterMonth);
+  return `
+    <div class="flex center gap-2" style="background:var(--card);border:1px solid var(--border-soft);border-radius:10px;padding:6px 10px">
+      <button class="icon-btn" onclick="shiftFilterMonth(-1)" title="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <select class="select" id="${id}" style="border:none;padding:4px 8px;font-weight:600;text-transform:capitalize;background:transparent;min-width:160px">
+        ${monthOptions().map(o=>`<option value="${o.value}" ${o.value===cur?'selected':''} style="text-transform:capitalize">${o.label}</option>`).join("")}
+      </select>
+      <button class="icon-btn" onclick="shiftFilterMonth(1)" title="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>`;
+}
+
+function shiftFilterMonth(delta){
+  state.filterMonth = new Date(state.filterMonth.getFullYear(), state.filterMonth.getMonth()+delta, 1);
+  destroyCharts();
+  ROUTES[state.route].render();
+}
+
+function bindMonthFilter(id="month-filter"){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.onchange = e=>{
+    const [y,m] = e.target.value.split("-").map(Number);
+    state.filterMonth = new Date(y, m-1, 1);
+    destroyCharts();
+    ROUTES[state.route].render();
+  };
 }
 
 function destroyCharts(){
@@ -623,6 +743,9 @@ const ROUTES = {
   calendar:{title:"Calendário", sub:"Visualize gastos e receitas dia a dia", render:renderCalendar},
   budgets:{title:"Orçamentos", sub:"Controle limites mensais por categoria", render:renderBudgets},
   goals:{title:"Metas", sub:"Acompanhe suas metas de economia", render:renderGoals},
+  investments:{title:"Investimentos", sub:"Patrimônio acumulado e aportes", render:renderInvestments},
+  cards:{title:"Cartões de crédito", sub:"Faturas e gastos por cartão", render:renderCards},
+  company:{title:"Empresa", sub:"Despesas com Impostos, Funcionários e Combustíveis", render:renderCompany},
   forecast:{title:"Projeção", sub:"Estimativa do seu saldo nos próximos meses", render:renderForecast},
   categories:{title:"Categorias", sub:"Organize seus tipos de receita e despesa", render:renderCategories},
   reports:{title:"Relatórios", sub:"Análises detalhadas de gastos e receitas", render:renderReports},
@@ -643,23 +766,39 @@ function navigate(route){
 /* ============== DASHBOARD ============== */
 function renderDashboard(){
   const txs = data.tx();
-  const now = new Date();
-  const lastMonth = new Date(now.getFullYear(), now.getMonth()-1, 1);
-  const monthTx = txs.filter(t=>inMonth(t,now));
+  const investments = data.investments();
+  const investedTotal = investments.reduce((s,i)=>s+Number(i.amount),0);
+  const selected = state.filterMonth;
+  const lastMonth = new Date(selected.getFullYear(), selected.getMonth()-1, 1);
+  const monthTx = txs.filter(t=>inMonth(t,selected));
   const lastTx = txs.filter(t=>inMonth(t,lastMonth));
   const income = sumBy(monthTx,"income");
   const expense = sumBy(monthTx,"expense");
   const lastIncome = sumBy(lastTx,"income");
   const lastExpense = sumBy(lastTx,"expense");
-  const totalBalance = sumBy(txs,"income") - sumBy(txs,"expense");
+  // Saldo total = caixa (receitas - despesas) + patrimônio investido
+  const cashBalance = sumBy(txs,"income") - sumBy(txs,"expense");
+  const totalBalance = cashBalance + investedTotal;
   const trend = (a,b) => b===0 ? (a>0?100:0) : ((a-b)/b)*100;
 
   const html = `
+    <div class="flex between center mb-4 flex-wrap gap-2">
+      <div class="card-sub" style="font-size:13px">Mostrando dados de <strong style="color:var(--text);text-transform:capitalize">${fmtMonth(selected)}</strong></div>
+      ${monthFilterHtml()}
+    </div>
+
     <div class="grid grid-4 mb-4">
-      ${statCard("Saldo total", totalBalance, "wallet", totalBalance>=0?"primary":"danger")}
+      ${statCard("Patrimônio total", totalBalance, "wallet", totalBalance>=0?"primary":"danger")}
       ${statCard("Receitas do mês", income, "up", "success", trend(income,lastIncome))}
       ${statCard("Despesas do mês", expense, "down", "danger", trend(expense,lastExpense))}
       ${statCard("Sobrou no mês", income-expense, "piggy", income-expense>=0?"success":"danger")}
+    </div>
+
+    <div class="grid grid-4 mb-4">
+      ${statCard("Caixa (livre)", cashBalance, "wallet", cashBalance>=0?"success":"danger")}
+      ${statCard("Investido", investedTotal, "target", "purple")}
+      ${statCard("Cartão de crédito", monthTx.filter(t=>t.payment_method==="Cartão de crédito"||t.payment_method==="Crédito").reduce((s,t)=>s+Number(t.amount),0), "down", "warning")}
+      ${statCard("Despesas empresa", monthTx.filter(t=>{const c=data.cats().find(x=>x.id===t.category_id);return c?.group==="Empresa"&&t.type==="expense"}).reduce((s,t)=>s+Number(t.amount),0), "down", "danger")}
     </div>
 
     <div class="grid grid-2-1 mb-4">
@@ -687,9 +826,10 @@ function renderDashboard(){
     </div>
   `;
   document.getElementById("content").innerHTML = html;
+  bindMonthFilter();
 
-  // Daily flow chart
-  const days = new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  // Daily flow chart - usa selected
+  const days = new Date(selected.getFullYear(),selected.getMonth()+1,0).getDate();
   const labels = Array.from({length:days},(_,i)=>String(i+1).padStart(2,"0"));
   const dayIncomes = Array(days).fill(0), dayExpenses = Array(days).fill(0);
   monthTx.forEach(t=>{
@@ -707,7 +847,7 @@ function renderDashboard(){
     options:chartOpts({money:true})
   });
 
-  // Categories pie (current month expenses)
+  // Categories pie (selected month expenses)
   const catMap = new Map();
   const cats = data.cats();
   monthTx.filter(t=>t.type==="expense").forEach(t=>{
@@ -731,9 +871,9 @@ function renderDashboard(){
     document.getElementById("ch-cats").parentElement.innerHTML = '<div class="empty"><p>Sem despesas neste mês</p></div>';
   }
 
-  // 6 months bar
+  // 6 months bar (relativos ao mês selecionado)
   const months = Array.from({length:6},(_,i)=>{
-    const d = new Date(now.getFullYear(), now.getMonth()-5+i, 1);
+    const d = new Date(selected.getFullYear(), selected.getMonth()-5+i, 1);
     const tx = txs.filter(t=>inMonth(t,d));
     return {label:d.toLocaleDateString("pt-BR",{month:"short"}),income:sumBy(tx,"income"),expense:sumBy(tx,"expense")};
   });
@@ -782,6 +922,8 @@ function txRow(t, cats, withActions=true){
   const color = cat?.color ?? "#94a3b8";
   const sign = t.type==="income" ? "+" : "−";
   const cls = t.type==="income" ? "c-success" : "c-danger";
+  const groupBadge = cat?.group==="Empresa" ? `<span class="badge" style="background:#7c2d1220;color:#7c2d12;font-size:10px;padding:1px 6px">Empresa</span>` : "";
+  const cardBadge = (t.payment_method==="Cartão de crédito"||t.payment_method==="Crédito") ? `<span class="badge" style="background:#dc262620;color:#dc2626;font-size:10px;padding:1px 6px">💳 Cartão</span>` : "";
   return `
     <div class="tx-row">
       <div class="tx-icon" style="background:${color}22">
@@ -790,7 +932,7 @@ function txRow(t, cats, withActions=true){
           : `<svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l4 4 4-4M12 8v8"/></svg>`}
       </div>
       <div class="tx-info">
-        <div class="tx-title">${escapeHtml(t.description)}</div>
+        <div class="tx-title">${escapeHtml(t.description)} ${groupBadge} ${cardBadge}</div>
         <div class="tx-meta"><span>${cat?.name ?? "—"}</span><span>·</span><span>${fmtDate(t.transaction_date)}</span>${t.payment_method?`<span>·</span><span>${t.payment_method}</span>`:""}</div>
       </div>
       <div class="tx-amount ${cls}">${sign}${fmtMoney(Number(t.amount))}</div>
@@ -802,7 +944,7 @@ function txRow(t, cats, withActions=true){
 }
 
 /* ============== TRANSACTIONS ============== */
-let txFilter = {search:"",type:"all"};
+let txFilter = {search:"",type:"all",month:"current",group:"all"};
 function renderTransactions(){
   const html = `
     <div class="flex between center mb-4 flex-wrap gap-2">
@@ -810,33 +952,53 @@ function renderTransactions(){
         <span class="badge bg-success-soft c-success" id="bdg-in">Entradas</span>
         <span class="badge bg-danger-soft c-danger" id="bdg-out">Saídas</span>
       </div>
+      ${monthFilterHtml("tx-month-filter")}
     </div>
     <div class="card card-pad mb-4">
-      <div class="grid" style="grid-template-columns:1fr 200px;gap:12px">
+      <div class="grid" style="grid-template-columns:1fr 180px 180px 180px;gap:12px">
         <input class="input" id="tx-search" placeholder="🔍  Buscar por descrição..." />
         <select class="select" id="tx-filter">
           <option value="all">Todas</option>
           <option value="income">Apenas entradas</option>
           <option value="expense">Apenas saídas</option>
         </select>
+        <select class="select" id="tx-month-mode">
+          <option value="current">Apenas mês selecionado</option>
+          <option value="all">Todos os meses</option>
+        </select>
+        <select class="select" id="tx-group">
+          <option value="all">Todos os grupos</option>
+          <option value="Pessoal">Apenas pessoal</option>
+          <option value="Empresa">Apenas empresa</option>
+        </select>
       </div>
     </div>
     <div class="card" id="tx-list"></div>
   `;
   document.getElementById("content").innerHTML = html;
+  bindMonthFilter("tx-month-filter");
   document.getElementById("tx-search").oninput = e=>{txFilter.search=e.target.value;renderTxList()};
   document.getElementById("tx-filter").onchange = e=>{txFilter.type=e.target.value;renderTxList()};
+  document.getElementById("tx-month-mode").value = txFilter.month;
+  document.getElementById("tx-month-mode").onchange = e=>{txFilter.month=e.target.value;renderTxList()};
+  document.getElementById("tx-group").value = txFilter.group;
+  document.getElementById("tx-group").onchange = e=>{txFilter.group=e.target.value;renderTxList()};
   renderTxList();
 }
 
 function renderTxList(){
+  const cats = data.cats();
   const all = [...data.tx()].sort((a,b)=>b.transaction_date.localeCompare(a.transaction_date));
   const filtered = all.filter(t=>{
     if(txFilter.type!=="all" && t.type!==txFilter.type) return false;
     if(txFilter.search && !t.description.toLowerCase().includes(txFilter.search.toLowerCase())) return false;
+    if(txFilter.month==="current" && !inMonth(t,state.filterMonth)) return false;
+    if(txFilter.group!=="all"){
+      const c = cats.find(x=>x.id===t.category_id);
+      if((c?.group||"Pessoal")!==txFilter.group) return false;
+    }
     return true;
   });
-  const cats = data.cats();
   const inT = sumBy(filtered,"income"), outT = sumBy(filtered,"expense");
   document.getElementById("bdg-in").textContent = `Entradas: ${fmtMoney(inT)}`;
   document.getElementById("bdg-out").textContent = `Saídas: ${fmtMoney(outT)}`;
@@ -848,16 +1010,26 @@ function renderTxList(){
 /* ============== CATEGORIES ============== */
 function renderCategories(){
   const cats = data.cats();
-  const inc = cats.filter(c=>c.type==="income");
-  const exp = cats.filter(c=>c.type==="expense");
   const html = `
     <div class="flex" style="justify-content:flex-end" >
       <button class="btn btn-primary" onclick="openCategoryModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nova categoria</button>
     </div>
-    <div class="grid grid-2 mt-4">
-      ${catSection("Receitas","Origens de entrada",inc,"success")}
-      ${catSection("Despesas","Tipos de saída",exp,"danger")}
-    </div>
+    ${CATEGORY_GROUPS.map(g=>{
+      const inc = cats.filter(c=>c.type==="income" && (c.group||"Pessoal")===g);
+      const exp = cats.filter(c=>c.type==="expense" && (c.group||"Pessoal")===g);
+      const groupColor = g==="Empresa" ? "#7c2d12" : "#3b82f6";
+      return `
+        <div class="mt-4">
+          <div class="flex center gap-2 mb-3" style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600">
+            <span style="width:6px;height:18px;border-radius:3px;background:${groupColor}"></span>
+            ${g}
+          </div>
+          <div class="grid grid-2">
+            ${catSection("Receitas",`Origens de entrada · ${g}`,inc,"success")}
+            ${catSection("Despesas",`Tipos de saída · ${g}`,exp,"danger")}
+          </div>
+        </div>`;
+    }).join("")}
   `;
   document.getElementById("content").innerHTML = html;
 }
@@ -883,8 +1055,10 @@ function openCategoryModal(){
   const form = document.getElementById("form-cat");
   form.reset();
   state.catType = "expense";
+  state.catGroup = "Pessoal";
   state.catColor = COLORS[0];
   updateTabs("[data-cat-type]","expense");
+  form.querySelector("[name=group]").value = "Pessoal";
   renderColorGrid("color-grid","catColor");
   openModal("modal-cat");
 }
@@ -918,7 +1092,7 @@ function deleteTx(id){
 function renderBudgets(){
   const budgets = data.budgets();
   const cats = data.cats().filter(c=>c.type==="expense");
-  const txs = data.tx().filter(t=>t.type==="expense" && inMonth(t,new Date()));
+  const txs = data.tx().filter(t=>t.type==="expense" && inMonth(t,state.filterMonth));
 
   let totalBudget = 0, totalSpent = 0;
   const rows = budgets.map(b=>{
@@ -933,13 +1107,14 @@ function renderBudgets(){
   const overall = totalBudget>0 ? (totalSpent/totalBudget)*100 : 0;
 
   document.getElementById("content").innerHTML = `
-    <div class="flex" style="justify-content:flex-end">
+    <div class="flex between center flex-wrap gap-2">
+      ${monthFilterHtml("bg-month-filter")}
       <button class="btn btn-primary" onclick="openBudgetModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Definir orçamento</button>
     </div>
 
     <div class="grid grid-3 mt-4">
       ${statCard("Orçamento total", totalBudget, "wallet", "primary")}
-      ${statCard("Já gasto este mês", totalSpent, "down", "danger")}
+      ${statCard(`Gasto em ${fmtMonth(state.filterMonth)}`, totalSpent, "down", "danger")}
       ${statCard("Disponível", Math.max(0,totalBudget-totalSpent), "piggy", totalBudget-totalSpent>=0?"success":"danger")}
     </div>
 
@@ -971,6 +1146,7 @@ function renderBudgets(){
         }).join("")}
     </div>
   `;
+  bindMonthFilter("bg-month-filter");
 }
 
 function openBudgetModal(){
@@ -1048,7 +1224,8 @@ function addToGoal(id){
 
 /* ============== CALENDAR ============== */
 function renderCalendar(){
-  const m = state.calMonth;
+  const m = state.filterMonth;
+  state.calMonth = m;
   const first = new Date(m.getFullYear(),m.getMonth(),1);
   const days = new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
   const startDay = first.getDay();
@@ -1082,6 +1259,10 @@ function renderCalendar(){
   }
 
   document.getElementById("content").innerHTML = `
+    <div class="flex between center mb-4 flex-wrap gap-2">
+      <div class="card-sub" style="font-size:13px">Visualizando <strong style="color:var(--text);text-transform:capitalize">${fmtMonth(m)}</strong></div>
+      ${monthFilterHtml("cal-month-filter")}
+    </div>
     <div class="grid grid-3 mb-4">
       ${statCard("Receitas no mês", totalIncome, "up", "success")}
       ${statCard("Despesas no mês", totalExpense, "down", "danger")}
@@ -1089,9 +1270,9 @@ function renderCalendar(){
     </div>
     <div class="card card-pad">
       <div class="cal-head">
-        <button class="icon-btn" onclick="changeMonth(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="icon-btn" onclick="shiftFilterMonth(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="card-title" style="text-transform:capitalize">${fmtMonth(m)}</div>
-        <button class="icon-btn" onclick="changeMonth(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <button class="icon-btn" onclick="shiftFilterMonth(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
       <div class="cal-grid">
         ${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(d=>`<div class="cal-day-name">${d}</div>`).join("")}
@@ -1099,15 +1280,13 @@ function renderCalendar(){
       </div>
     </div>
   `;
+  bindMonthFilter("cal-month-filter");
 }
 
-function changeMonth(delta){
-  state.calMonth = new Date(state.calMonth.getFullYear(), state.calMonth.getMonth()+delta, 1);
-  renderCalendar();
-}
+function changeMonth(delta){ shiftFilterMonth(delta); }
 
 function openDayModal(day){
-  const m = state.calMonth;
+  const m = state.filterMonth;
   const dateStr = `${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
   const txs = data.tx().filter(t=>t.transaction_date===dateStr);
   const cats = data.cats();
@@ -1333,6 +1512,341 @@ function chartOpts({money}={}){
   };
 }
 
+
+/* ============== INVESTMENTS ============== */
+function renderInvestments(){
+  const items = data.investments();
+  const total = items.reduce((s,i)=>s+Number(i.amount),0);
+  const txs = data.tx();
+  // Cresce com receita de "Rendimento de investimentos"
+  const rendimentos = txs.filter(t=>{const c=data.cats().find(x=>x.id===t.category_id);return c?.name==="Rendimento de investimentos"});
+  const totalRend = sumBy(rendimentos,"income");
+  const projAnual = items.reduce((s,i)=>s + Number(i.amount)*((Number(i.rate)||0)/100),0);
+
+  // Por tipo
+  const byKind = {};
+  items.forEach(i=>{ byKind[i.kind||"Outros"] = (byKind[i.kind||"Outros"]||0) + Number(i.amount) });
+  const kindEntries = Object.entries(byKind).sort((a,b)=>b[1]-a[1]);
+
+  document.getElementById("content").innerHTML = `
+    <div class="flex between center flex-wrap gap-2">
+      <div class="card-sub" style="font-size:13px;max-width:600px">Inclua aqui o que você já tem guardado (saldo inicial em CDBs, poupança, ações etc.) e novos aportes. O total entra como Patrimônio no Dashboard.</div>
+      <button class="btn btn-primary" onclick="openInvestmentModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Novo investimento</button>
+    </div>
+
+    <div class="grid grid-3 mt-4 mb-4">
+      ${statCard("Total acumulado", total, "target", "purple")}
+      ${statCard("Rendimentos recebidos", totalRend, "up", "success")}
+      ${statCard("Rendimento estimado/ano", projAnual, "piggy", "primary")}
+    </div>
+
+    ${items.length===0 ? `
+      <div class="card card-pad"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><p>Nenhum investimento cadastrado. Adicione o que você já tem guardado para acompanhar seu patrimônio.</p></div></div>
+    ` : `
+      <div class="grid grid-2-1 mb-4">
+        <div class="card card-pad">
+          <div class="card-head"><div><div class="card-title">Por tipo de investimento</div><div class="card-sub">Distribuição do patrimônio</div></div></div>
+          <div class="chart-box"><canvas id="ch-inv-kind"></canvas></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-head"><div><div class="card-title">Composição</div><div class="card-sub">Participação por ativo</div></div></div>
+          <div class="chart-box sm"><canvas id="ch-inv-pie"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-pad" style="padding-bottom:0"><div class="card-head"><div><div class="card-title">Meus investimentos</div><div class="card-sub">${items.length} ${items.length===1?'ativo':'ativos'} cadastrados</div></div></div></div>
+        ${items.map(i=>`
+          <div class="tx-row">
+            <div class="tx-icon" style="background:${i.color||'#8b5cf6'}22"><svg viewBox="0 0 24 24" fill="none" stroke="${i.color||'#8b5cf6'}" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="tx-info">
+              <div class="tx-title">${escapeHtml(i.name)} <span class="badge" style="background:${(i.color||'#8b5cf6')}20;color:${i.color||'#8b5cf6'};font-size:10px;padding:1px 6px">${i.kind||"Outros"}</span></div>
+              <div class="tx-meta">${i.rate?`Rende ${i.rate}% a.a · `:""}${i.date?fmtDate(i.date):"sem data"}${i.notes?` · ${escapeHtml(i.notes)}`:""}</div>
+            </div>
+            <div class="tx-amount c-purple" style="color:#8b5cf6">${fmtMoney(Number(i.amount))}</div>
+            <div class="tx-actions">
+              <button class="icon-btn" onclick='openInvestmentModal(${JSON.stringify(i).replace(/'/g,"&apos;")})' title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg></button>
+              <button class="icon-btn" onclick="deleteInvestment('${i.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/></svg></button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `}
+  `;
+
+  if(items.length){
+    const palette = ["#8b5cf6","#3b82f6","#10b981","#f59e0b","#ef4444","#06b6d4","#ec4899","#a855f7"];
+    state.charts.invKind = new Chart(document.getElementById("ch-inv-kind"),{
+      type:"bar",
+      data:{labels:kindEntries.map(k=>k[0]),datasets:[{data:kindEntries.map(k=>k[1]),backgroundColor:kindEntries.map((_,i)=>palette[i%palette.length]),borderRadius:6}]},
+      options:{...chartOpts({money:true}),indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${fmtMoney(c.raw)}`}}}}
+    });
+    state.charts.invPie = new Chart(document.getElementById("ch-inv-pie"),{
+      type:"doughnut",
+      data:{labels:items.map(i=>i.name),datasets:[{data:items.map(i=>Number(i.amount)),backgroundColor:items.map(i=>i.color||"#8b5cf6"),borderWidth:2,borderColor:"#fff"}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right",labels:{font:{size:11}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${fmtMoney(c.raw)}`}}},cutout:"60%"}
+    });
+  }
+}
+
+function openInvestmentModal(inv=null){
+  const form = document.getElementById("form-investment");
+  form.reset();
+  document.getElementById("inv-modal-title").textContent = inv ? "Editar investimento" : "Novo investimento";
+  state.invColor = inv?.color || COLORS[0];
+  renderColorGrid("inv-color-grid","invColor");
+  if(inv){
+    form.id.value = inv.id;
+    form.name.value = inv.name;
+    form.amount.value = inv.amount;
+    form.kind.value = inv.kind || "Renda fixa";
+    form.rate.value = inv.rate || "";
+    form.date.value = inv.date || "";
+    form.notes.value = inv.notes || "";
+  } else {
+    form.id.value = "";
+    form.date.value = todayISO();
+  }
+  openModal("modal-investment");
+}
+
+function deleteInvestment(id){
+  if(!confirm("Remover este investimento?")) return;
+  data.setInvestments(data.investments().filter(i=>i.id!==id));
+  toast("Investimento removido");
+  renderInvestments();
+}
+
+/* ============== CREDIT CARDS ============== */
+function renderCards(){
+  const cats = data.cats();
+  const txs = data.tx();
+  const cardCat = cats.find(c=>c.name==="Cartão de crédito");
+  const m = state.filterMonth;
+
+  // Compras feitas no cartão (despesas com payment_method = "Cartão de crédito" ou "Crédito"), excluindo pagamentos de fatura
+  const isCardPurchase = t => t.type==="expense"
+    && (t.payment_method==="Cartão de crédito" || t.payment_method==="Crédito")
+    && t.category_id !== cardCat?.id;
+  const isCardPayment = t => t.type==="expense" && t.category_id === cardCat?.id;
+
+  const monthPurchases = txs.filter(t=>isCardPurchase(t) && inMonth(t,m));
+  const monthPayments = txs.filter(t=>isCardPayment(t) && inMonth(t,m));
+  const totalPurchases = monthPurchases.reduce((s,t)=>s+Number(t.amount),0);
+  const totalPayments = monthPayments.reduce((s,t)=>s+Number(t.amount),0);
+
+  // Histórico 6 meses
+  const months = Array.from({length:6},(_,i)=>{
+    const d = new Date(m.getFullYear(), m.getMonth()-5+i, 1);
+    return {
+      label:d.toLocaleDateString("pt-BR",{month:"short"}),
+      purchases:txs.filter(t=>isCardPurchase(t)&&inMonth(t,d)).reduce((s,t)=>s+Number(t.amount),0),
+      payments:txs.filter(t=>isCardPayment(t)&&inMonth(t,d)).reduce((s,t)=>s+Number(t.amount),0),
+    };
+  });
+
+  // Saldo devedor estimado (compras totais - pagamentos totais, geral)
+  const totalAllPurchases = txs.filter(isCardPurchase).reduce((s,t)=>s+Number(t.amount),0);
+  const totalAllPayments = txs.filter(isCardPayment).reduce((s,t)=>s+Number(t.amount),0);
+  const debt = totalAllPurchases - totalAllPayments;
+
+  // Por categoria das compras do mês
+  const byCat = new Map();
+  monthPurchases.forEach(t=>{
+    const c = cats.find(x=>x.id===t.category_id);
+    const name = c?.name || "Sem categoria";
+    const color = c?.color || "#94a3b8";
+    const ex = byCat.get(name) || {value:0,color};
+    byCat.set(name, {value:ex.value+Number(t.amount), color});
+  });
+  const catEntries = [...byCat.entries()].sort((a,b)=>b[1].value-a[1].value);
+
+  document.getElementById("content").innerHTML = `
+    <div class="flex between center flex-wrap gap-2">
+      ${monthFilterHtml("cards-month-filter")}
+      <div class="flex gap-2">
+        <button class="btn" onclick="openCardPaymentModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Pagar fatura</button>
+        <button class="btn btn-primary" onclick="openTransactionModalCard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nova compra no cartão</button>
+      </div>
+    </div>
+
+    <div class="grid grid-4 mt-4 mb-4">
+      ${statCard(`Fatura ${fmtMonth(m).split(" de ")[0]}`, totalPurchases, "down", "warning")}
+      ${statCard("Pagamentos no mês", totalPayments, "up", "success")}
+      ${statCard("Saldo devedor", Math.max(0,debt), "wallet", debt>0?"danger":"success")}
+      ${statCard("Compras totais (histórico)", totalAllPurchases, "down", "danger")}
+    </div>
+
+    <div class="grid grid-2-1 mb-4">
+      <div class="card card-pad">
+        <div class="card-head"><div><div class="card-title">Compras vs Pagamentos · 6 meses</div><div class="card-sub">Acompanhe se você está quitando suas faturas</div></div></div>
+        <div class="chart-box"><canvas id="ch-cards-bars"></canvas></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><div><div class="card-title">Por categoria</div><div class="card-sub">Onde você gastou no cartão · ${fmtMonth(m).split(" de ")[0]}</div></div></div>
+        ${catEntries.length ? `<div class="chart-box sm"><canvas id="ch-cards-pie"></canvas></div>` : '<div class="empty"><p>Sem compras no cartão neste mês</p></div>'}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pad" style="padding-bottom:0"><div class="card-head"><div><div class="card-title">Compras no cartão · ${fmtMonth(m)}</div><div class="card-sub">${monthPurchases.length} ${monthPurchases.length===1?'compra':'compras'}</div></div></div></div>
+      ${monthPurchases.length===0
+        ? `<div class="empty"><p>Nenhuma compra no cartão neste mês</p></div>`
+        : monthPurchases.sort((a,b)=>b.transaction_date.localeCompare(a.transaction_date)).map(t=>txRow(t,cats)).join("")}
+    </div>
+  `;
+  bindMonthFilter("cards-month-filter");
+
+  state.charts.cardsBars = new Chart(document.getElementById("ch-cards-bars"),{
+    type:"bar",
+    data:{labels:months.map(x=>x.label),datasets:[
+      {label:"Compras",data:months.map(x=>x.purchases),backgroundColor:"#dc2626",borderRadius:6},
+      {label:"Pagamentos",data:months.map(x=>x.payments),backgroundColor:"#10b981",borderRadius:6},
+    ]},
+    options:chartOpts({money:true})
+  });
+
+  if(catEntries.length){
+    state.charts.cardsPie = new Chart(document.getElementById("ch-cards-pie"),{
+      type:"doughnut",
+      data:{labels:catEntries.map(c=>c[0]),datasets:[{data:catEntries.map(c=>c[1].value),backgroundColor:catEntries.map(c=>c[1].color),borderWidth:2,borderColor:"#fff"}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right",labels:{font:{size:11}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${fmtMoney(c.raw)}`}}},cutout:"60%"}
+    });
+  }
+}
+
+function openTransactionModalCard(){
+  openTransactionModal();
+  // pré-seleciona forma de pagamento "Cartão de crédito"
+  setTimeout(()=>{
+    const form = document.getElementById("form-tx");
+    if(form) form.payment_method.value = "Cartão de crédito";
+  }, 50);
+}
+
+function openCardPaymentModal(){
+  const form = document.getElementById("form-card-payment");
+  form.reset();
+  form.description.value = `Pagamento fatura cartão · ${fmtMonth(state.filterMonth)}`;
+  form.date.value = todayISO();
+  openModal("modal-card-payment");
+}
+
+/* ============== COMPANY ============== */
+function renderCompany(){
+  const cats = data.cats();
+  const companyCats = cats.filter(c=>c.group==="Empresa");
+  const txs = data.tx().filter(t=>{
+    const c = cats.find(x=>x.id===t.category_id);
+    return c?.group==="Empresa";
+  });
+  const m = state.filterMonth;
+  const monthTx = txs.filter(t=>inMonth(t,m));
+  const income = sumBy(monthTx,"income");
+  const expense = sumBy(monthTx,"expense");
+
+  // Por categoria (mês)
+  const byCat = new Map();
+  monthTx.filter(t=>t.type==="expense").forEach(t=>{
+    const c = cats.find(x=>x.id===t.category_id);
+    const name = c?.name || "Sem categoria";
+    const color = c?.color || "#94a3b8";
+    const ex = byCat.get(name) || {value:0,color};
+    byCat.set(name, {value:ex.value+Number(t.amount), color});
+  });
+  const catEntries = [...byCat.entries()].sort((a,b)=>b[1].value-a[1].value);
+
+  // 6 meses
+  const months = Array.from({length:6},(_,i)=>{
+    const d = new Date(m.getFullYear(), m.getMonth()-5+i, 1);
+    const tx = txs.filter(t=>inMonth(t,d));
+    return {label:d.toLocaleDateString("pt-BR",{month:"short"}),income:sumBy(tx,"income"),expense:sumBy(tx,"expense")};
+  });
+
+  // Destaques: Impostos, Funcionários, Combustíveis
+  const highlightNames = ["Impostos","Funcionários","Combustíveis"];
+  const highlights = highlightNames.map(name=>{
+    const cat = cats.find(c=>c.name===name && c.group==="Empresa");
+    const total = monthTx.filter(t=>t.category_id===cat?.id).reduce((s,t)=>s+Number(t.amount),0);
+    return {name,total,color:cat?.color||"#7c2d12"};
+  });
+
+  document.getElementById("content").innerHTML = `
+    <div class="flex between center flex-wrap gap-2">
+      ${monthFilterHtml("co-month-filter")}
+      <button class="btn btn-primary" onclick="openTransactionModalCompany()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nova despesa empresa</button>
+    </div>
+
+    <div class="grid grid-3 mt-4 mb-4">
+      ${statCard(`Faturamento · ${fmtMonth(m).split(" de ")[0]}`, income, "up", "success")}
+      ${statCard(`Despesas · ${fmtMonth(m).split(" de ")[0]}`, expense, "down", "danger")}
+      ${statCard("Resultado do mês", income-expense, "wallet", income-expense>=0?"primary":"danger")}
+    </div>
+
+    <div class="grid grid-3 mb-4">
+      ${highlights.map(h=>`
+        <div class="card card-pad">
+          <div class="flex between center mb-2"><div class="card-sub" style="font-size:12px;font-weight:600">${h.name}</div><span style="width:10px;height:10px;border-radius:3px;background:${h.color}"></span></div>
+          <div class="stat-value" style="font-size:22px">${fmtMoney(h.total)}</div>
+          <div class="card-sub" style="font-size:11px">no mês selecionado</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div class="grid grid-2-1 mb-4">
+      <div class="card card-pad">
+        <div class="card-head"><div><div class="card-title">Despesas empresa · 6 meses</div><div class="card-sub">Tendência de gastos da empresa</div></div></div>
+        <div class="chart-box"><canvas id="ch-co-bars"></canvas></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-head"><div><div class="card-title">Por categoria</div><div class="card-sub">Distribuição no mês</div></div></div>
+        ${catEntries.length ? `<div class="chart-box sm"><canvas id="ch-co-pie"></canvas></div>` : '<div class="empty"><p>Sem despesas</p></div>'}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-pad" style="padding-bottom:0"><div class="card-head"><div><div class="card-title">Movimentações da empresa</div><div class="card-sub">${fmtMonth(m)}</div></div></div></div>
+      ${monthTx.length===0
+        ? `<div class="empty"><p>Sem movimentações da empresa neste mês</p></div>`
+        : monthTx.sort((a,b)=>b.transaction_date.localeCompare(a.transaction_date)).map(t=>txRow(t,cats)).join("")}
+    </div>
+  `;
+  bindMonthFilter("co-month-filter");
+
+  state.charts.coBars = new Chart(document.getElementById("ch-co-bars"),{
+    type:"bar",
+    data:{labels:months.map(x=>x.label),datasets:[
+      {label:"Faturamento",data:months.map(x=>x.income),backgroundColor:"#10b981",borderRadius:6},
+      {label:"Despesas",data:months.map(x=>x.expense),backgroundColor:"#7c2d12",borderRadius:6},
+    ]},
+    options:chartOpts({money:true})
+  });
+
+  if(catEntries.length){
+    state.charts.coPie = new Chart(document.getElementById("ch-co-pie"),{
+      type:"doughnut",
+      data:{labels:catEntries.map(c=>c[0]),datasets:[{data:catEntries.map(c=>c[1].value),backgroundColor:catEntries.map(c=>c[1].color),borderWidth:2,borderColor:"#fff"}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right",labels:{font:{size:11}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${fmtMoney(c.raw)}`}}},cutout:"60%"}
+    });
+  }
+}
+
+function openTransactionModalCompany(){
+  openTransactionModal();
+  // pré-seleciona uma categoria da empresa se houver
+  setTimeout(()=>{
+    const form = document.getElementById("form-tx");
+    if(!form) return;
+    const sel = form.querySelector('[name=category_id]');
+    const cats = data.cats();
+    const empresaCats = cats.filter(c=>c.group==="Empresa" && c.type===state.txType);
+    if(empresaCats.length){
+      sel.innerHTML = empresaCats.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+      sel.value = empresaCats[0].id;
+    }
+  }, 50);
+}
+
 /* ============== UTILS ============== */
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
@@ -1345,6 +1859,8 @@ function showApp(){
   document.getElementById("auth-screen").style.display = "none";
   document.getElementById("app").style.display = "flex";
   document.getElementById("user-name").textContent = state.user.name;
+  ensureCategoryGroups();
+  state.filterMonth = new Date();
   navigate("dashboard");
 }
 
@@ -1435,13 +1951,67 @@ document.getElementById("form-cat").onsubmit = e=>{
   e.preventDefault();
   const fd = new FormData(e.target);
   const name = String(fd.get("name")).trim();
+  const group = fd.get("group") || "Pessoal";
   if(!name) return toast("Nome obrigatório","error");
   const cats = data.cats();
-  cats.push({id:uid(),name,type:state.catType,color:state.catColor});
+  cats.push({id:uid(),name,type:state.catType,color:state.catColor,group});
   data.setCats(cats);
   toast("Categoria criada");
   closeModal("modal-cat");
   renderCategories();
+};
+
+document.getElementById("form-investment").onsubmit = e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const id = fd.get("id");
+  const inv = {
+    name:String(fd.get("name")).trim(),
+    amount:parseFloat(fd.get("amount")),
+    kind:fd.get("kind")||"Outros",
+    rate:parseFloat(fd.get("rate"))||0,
+    date:fd.get("date")||todayISO(),
+    notes:String(fd.get("notes")||"").trim()||null,
+    color:state.invColor,
+  };
+  if(!inv.name) return toast("Nome obrigatório","error");
+  if(!inv.amount || inv.amount<0) return toast("Valor inválido","error");
+  const list = data.investments();
+  if(id){
+    const idx = list.findIndex(x=>x.id===id);
+    list[idx] = {...list[idx],...inv};
+    toast("Investimento atualizado");
+  } else {
+    list.push({id:uid(),...inv,created_at:Date.now()});
+    toast("Investimento adicionado");
+  }
+  data.setInvestments(list);
+  closeModal("modal-investment");
+  renderInvestments();
+};
+
+document.getElementById("form-card-payment").onsubmit = e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const cardCat = data.cats().find(c=>c.name==="Cartão de crédito");
+  if(!cardCat) return toast("Categoria 'Cartão de crédito' não encontrada","error");
+  const tx = {
+    type:"expense",
+    description:String(fd.get("description")).trim(),
+    amount:parseFloat(fd.get("amount")),
+    transaction_date:fd.get("date"),
+    category_id:cardCat.id,
+    payment_method:"Pix",
+    notes:"Pagamento de fatura",
+  };
+  if(!tx.description) return toast("Descrição obrigatória","error");
+  if(!tx.amount || tx.amount<=0) return toast("Valor inválido","error");
+  const list = data.tx();
+  list.unshift({id:uid(),...tx,created_at:Date.now()});
+  data.setTx(list);
+  toast("Pagamento registrado");
+  closeModal("modal-card-payment");
+  renderCards();
 };
 
 document.getElementById("form-budget").onsubmit = e=>{
