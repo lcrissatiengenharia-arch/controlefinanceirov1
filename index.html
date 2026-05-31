@@ -254,6 +254,78 @@ a{color:inherit;text-decoration:none}
 @media(max-width:680px){.user-info{display:none}}
 
 .flex{display:flex}.between{justify-content:space-between}.center{align-items:center}.gap-2{gap:8px}.gap-3{gap:12px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.fw{flex:1}.tar{text-align:right}.flex-wrap{flex-wrap:wrap}
+
+/* ==================== DARK THEME OVERRIDE (Aurora) ==================== */
+:root{
+  --bg:#0b0b10 !important; --surface:#15151c !important; --fg:#f5f5f7 !important; --muted:#8b8b95 !important;
+  --border:rgba(255,255,255,.07) !important; --border-soft:rgba(255,255,255,.05) !important;
+  --primary:#ff6b3d !important; --primary-glow:#ec4899 !important; --primary-soft:rgba(255,107,61,.15) !important;
+  --success:#34d399 !important; --success-soft:rgba(52,211,153,.14) !important;
+  --danger:#fb7185 !important; --danger-soft:rgba(251,113,133,.14) !important;
+  --warning:#fbbf24 !important; --warning-soft:rgba(251,191,36,.14) !important;
+  --purple:#a78bfa !important; --purple-soft:rgba(167,139,250,.14) !important;
+  --shadow-glow:0 10px 40px -8px rgba(255,107,61,.45) !important;
+  --grad-primary:linear-gradient(135deg,#ff6b3d 0%,#ec4899 100%) !important;
+  --grad-danger:linear-gradient(135deg,#f43f5e,#fb7185) !important;
+}
+body{ background:#0b0b10 !important; color:#f5f5f7 !important; }
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1200px circle at 12% -10%, rgba(255,107,61,.10), transparent 45%),
+    radial-gradient(1100px circle at 100% 0%, rgba(236,72,153,.08), transparent 45%),
+    radial-gradient(900px circle at 50% 120%, rgba(45,212,191,.06), transparent 50%);
+}
+.app, .main, .content, .topbar, .sidebar{ position:relative; z-index:1; }
+.sidebar{ background:rgba(21,21,28,.6) !important; backdrop-filter:blur(20px); border-right:1px solid rgba(255,255,255,.07) !important; }
+.sidebar-head{ border-bottom:1px solid rgba(255,255,255,.05) !important; }
+.nav-item{ color:#d1d1d6 !important; }
+.nav-item:hover{ background:rgba(255,255,255,.04) !important; color:#fff !important; }
+.nav-item.active{ background:linear-gradient(135deg,#ff6b3d,#ec4899) !important; color:#fff !important; box-shadow:0 10px 30px -10px rgba(236,72,153,.55) !important; }
+.nav-section{ color:#8b8b95 !important; }
+.topbar{ background:rgba(11,11,16,.7) !important; backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,.07) !important; }
+.icon-btn{ color:#8b8b95 !important; }
+.icon-btn:hover{ background:rgba(255,255,255,.06) !important; color:#fff !important; }
+.card, .stat, .goal-card, .modal{
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)) , #15151c !important;
+  border:1px solid rgba(255,255,255,.07) !important; color:#f5f5f7;
+}
+.card:hover, .stat:hover{ border-color:rgba(255,255,255,.12) !important; }
+.input, .select, .textarea{ background:rgba(255,255,255,.04) !important; border:1px solid rgba(255,255,255,.10) !important; color:#f5f5f7 !important; }
+.input:focus, .select:focus, .textarea:focus{ border-color:#ff6b3d !important; box-shadow:0 0 0 3px rgba(255,107,61,.18) !important; }
+.label{ color:#cbd5e1 !important; }
+.btn{ background:rgba(255,255,255,.06) !important; color:#f5f5f7 !important; }
+.btn:hover{ background:rgba(255,255,255,.10) !important; }
+.btn-primary{ background:linear-gradient(135deg,#ff6b3d,#ec4899) !important; color:#fff !important; box-shadow:0 10px 40px -8px rgba(255,107,61,.45) !important; }
+.btn-primary:hover{ transform:translateY(-1px); box-shadow:0 16px 44px -10px rgba(236,72,153,.55) !important; }
+.tabs{ background:rgba(255,255,255,.04) !important; }
+.tab{ color:#8b8b95 !important; }
+.tab.active{ background:rgba(255,255,255,.08) !important; color:#fff !important; box-shadow:none !important; }
+.tab.active.income{ background:rgba(52,211,153,.16) !important; color:#34d399 !important; }
+.tab.active.expense{ background:rgba(251,113,133,.18) !important; color:#fb7185 !important; }
+.tx-row{ border-bottom:1px solid rgba(255,255,255,.05) !important; }
+.tx-row:hover{ background:rgba(255,255,255,.03) !important; }
+.bar{ background:rgba(255,255,255,.06) !important; }
+.cal-day{ background:rgba(255,255,255,.02) !important; border:1px solid rgba(255,255,255,.05) !important; color:#f5f5f7; }
+.cal-day:hover{ background:rgba(255,107,61,.08) !important; border-color:#ff6b3d !important; }
+.cal-day.today{ background:rgba(255,107,61,.14) !important; border-color:#ff6b3d !important; }
+.modal{ box-shadow:0 30px 80px -10px rgba(0,0,0,.8) !important; }
+.modal-bg{ background:rgba(0,0,0,.6) !important; backdrop-filter:blur(8px); }
+.toast{ background:#15151c !important; border:1px solid rgba(255,255,255,.10) !important; color:#f5f5f7 !important; }
+.pill{ border-color:rgba(255,255,255,.10) !important; }
+.auth-page{ background:#0b0b10 !important; position:relative; overflow:hidden; }
+.auth-page::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(700px circle at 20% 20%, rgba(255,107,61,.22), transparent 50%),
+    radial-gradient(700px circle at 80% 80%, rgba(236,72,153,.20), transparent 50%);
+  pointer-events:none;
+}
+.auth-card{ position:relative; z-index:1; }
+.stat-value{ background:linear-gradient(135deg,#fff 0%,#cbd5e1 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.08); border-radius:10px; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(255,255,255,.16); }
 </style>
 </head>
 <body>
@@ -2056,6 +2128,321 @@ document.querySelectorAll(".modal-bg").forEach(bg=>bg.onclick = e=>{
 /* ============== INIT ============== */
 if(loadSession()) showApp();
 else showAuth();
+</script>
+
+<script>
+/* ===== Chart.js dark theme + glowing gradients (Aurora) ===== */
+(function(){
+  if (typeof Chart === 'undefined') return;
+  Chart.defaults.color = '#9ca3af';
+  Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+  Chart.defaults.borderColor = 'rgba(255,255,255,.06)';
+  if (Chart.defaults.plugins && Chart.defaults.plugins.legend){
+    Chart.defaults.plugins.legend.labels.color = '#cbd5e1';
+  }
+  if (Chart.defaults.plugins && Chart.defaults.plugins.tooltip){
+    Object.assign(Chart.defaults.plugins.tooltip, {
+      backgroundColor:'#0b0b10', titleColor:'#fff', bodyColor:'#cbd5e1',
+      borderColor:'rgba(255,255,255,.1)', borderWidth:1, padding:12, cornerRadius:10
+    });
+  }
+  if (Chart.defaults.scale){
+    if (Chart.defaults.scale.grid) Chart.defaults.scale.grid.color = 'rgba(255,255,255,.05)';
+    if (Chart.defaults.scale.ticks) Chart.defaults.scale.ticks.color = '#8b8b95';
+  }
+  // Glow plugin
+  Chart.register({
+    id: 'auroraGlow',
+    beforeDatasetDraw(chart, args){
+      if (args.meta.type === 'line'){
+        const ds = chart.data.datasets[args.index];
+        chart.ctx.save();
+        chart.ctx.shadowColor = ds._glow || '#ff6b3d';
+        chart.ctx.shadowBlur = 22;
+      }
+    },
+    afterDatasetDraw(chart, args){
+      if (args.meta.type === 'line') chart.ctx.restore();
+    }
+  });
+
+  // Wrap Chart ctor to upgrade datasets to gradient styling
+  const Orig = window.Chart;
+  function NewChart(item, config){
+    try{
+      if (config && config.data && config.data.datasets){
+        config.data.datasets.forEach((ds, i)=>{
+          if (config.type === 'line'){
+            const stops = i === 0 ? ['#ff6b3d','#ec4899'] : ['#34d399','#22d3ee'];
+            ds._glow = stops[0];
+            ds.borderWidth = 3;
+            ds.tension = ds.tension ?? .4;
+            ds.pointRadius = 0;
+            ds.pointHoverRadius = 6;
+            ds.pointBackgroundColor = '#fff';
+            ds.pointHoverBorderColor = stops[1];
+            ds.pointHoverBorderWidth = 3;
+            ds.borderColor = function(c){
+              const a = c.chart.chartArea; if (!a) return stops[0];
+              const g = c.chart.ctx.createLinearGradient(a.left,a.top,a.right,a.top);
+              g.addColorStop(0, stops[0]); g.addColorStop(1, stops[1]); return g;
+            };
+            ds.backgroundColor = function(c){
+              const a = c.chart.chartArea; if (!a) return 'rgba(255,107,61,.1)';
+              const g = c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);
+              const col = i===0 ? '255,107,61' : '52,211,153';
+              g.addColorStop(0, 'rgba('+col+',.35)'); g.addColorStop(1, 'rgba('+col+',0)');
+              return g;
+            };
+            ds.fill = true;
+          } else if (config.type === 'bar'){
+            ds.borderRadius = ds.borderRadius ?? 8;
+            ds.borderSkipped = false;
+            const lbl = (ds.label||'').toLowerCase();
+            const isIncome = lbl.includes('receita') || lbl.includes('faturamento') || lbl.includes('pagamento');
+            const stops = isIncome ? ['#10b981','#34d399'] : ['#ff6b3d','#ec4899'];
+            ds.backgroundColor = function(c){
+              const a = c.chart.chartArea; if (!a) return stops[0];
+              const g = c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);
+              g.addColorStop(0, stops[1]); g.addColorStop(1, stops[0]); return g;
+            };
+          } else if (config.type === 'doughnut' || config.type === 'pie'){
+            ds.borderColor = '#15151c';
+            ds.borderWidth = 3;
+          }
+        });
+      }
+    }catch(e){ console.warn('aurora wrap', e); }
+    return new Orig(item, config);
+  }
+  NewChart.prototype = Orig.prototype;
+  NewChart.register = Orig.register.bind(Orig);
+  NewChart.defaults = Orig.defaults;
+  NewChart.unregister = Orig.unregister ? Orig.unregister.bind(Orig) : function(){};
+  window.Chart = NewChart;
+})();
+
+/* ===== Seed default user (Leonardo) ===== */
+(async function seedDefaultUser(){
+  try{
+    const KEY_USERS = "finzo_users";
+    const email = "leonardocrissati@outlook.com";
+    const pwd = "13126705l";
+    const users = JSON.parse(localStorage.getItem(KEY_USERS) || "[]");
+    async function sha(t){
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+    const seeds = [
+      {email:"leonardocrissati@outlook.com", pwd:"13126705l", name:"Leonardo"},
+      {email:"nvilella@outlook.com",         pwd:"Niltinho10", name:"Nilton"},
+    ];
+    let changed = false;
+    for (const sd of seeds){
+      if (!users.find(u=>u.email === sd.email)){
+        const id = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+        const passwordHash = await sha(sd.pwd);
+        users.push({id, name:sd.name, email:sd.email, passwordHash, createdAt: Date.now()});
+        changed = true;
+      }
+    }
+    if (changed) localStorage.setItem(KEY_USERS, JSON.stringify(users));
+  }catch(e){ console.warn("seed user failed", e); }
+})();
+</script>
+
+<script>
+/* ===== Finzo extras: CSV export/import + busca global + atalho ===== */
+(function(){
+  function $(s, r=document){ return r.querySelector(s); }
+  function ce(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+
+  function toast(msg, type='success'){
+    if (typeof window.toast === 'function') return window.toast(msg, type);
+    alert(msg);
+  }
+
+  // CSV helpers
+  function csvEscape(v){
+    if (v == null) return '';
+    const s = String(v);
+    if (/[",;\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function parseCSV(text){
+    const rows = []; let i=0, field='', row=[], inQ=false;
+    while (i < text.length){
+      const c = text[i];
+      if (inQ){
+        if (c === '"'){ if (text[i+1] === '"'){ field+='"'; i+=2; continue;} inQ=false; i++; continue;}
+        field += c; i++; continue;
+      }
+      if (c === '"'){ inQ=true; i++; continue;}
+      if (c === ',' || c === ';'){ row.push(field); field=''; i++; continue;}
+      if (c === '\n' || c === '\r'){
+        if (c === '\r' && text[i+1] === '\n') i++;
+        row.push(field); rows.push(row); row=[]; field=''; i++; continue;
+      }
+      field += c; i++;
+    }
+    if (field.length || row.length){ row.push(field); rows.push(row);}
+    return rows.filter(r=>r.length && r.some(x=>x!==''));
+  }
+
+  function downloadBlob(filename, blob){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }
+
+  function getUserId(){
+    try{ return JSON.parse(localStorage.getItem('finzo_session')); }catch{ return null; }
+  }
+  function userKey(uid, sub){ return 'finzo_'+sub+'_'+uid; }
+  function load(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb; }catch{ return fb; } }
+  function save(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+  function exportTransactionsCSV(){
+    const uid = getUserId(); if (!uid){ toast('Faça login primeiro','error'); return; }
+    const tx = load(userKey(uid,'transactions'), []);
+    const cats = load(userKey(uid,'categories'), []);
+    const catById = Object.fromEntries(cats.map(c=>[c.id, c]));
+    const header = ['data','tipo','descricao','valor','categoria','pagamento','observacoes'];
+    const lines = [header.join(',')];
+    tx.sort((a,b)=> (a.transaction_date||'').localeCompare(b.transaction_date||''));
+    for (const t of tx){
+      const cat = catById[t.category_id];
+      lines.push([
+        t.transaction_date, t.type, t.description,
+        Number(t.amount).toFixed(2),
+        cat ? cat.name : '',
+        t.payment_method || '',
+        (t.notes||'').replace(/\n/g,' '),
+      ].map(csvEscape).join(','));
+    }
+    const blob = new Blob(['\ufeff'+lines.join('\n')], {type:'text/csv;charset=utf-8'});
+    downloadBlob('finzo-transacoes-'+new Date().toISOString().slice(0,10)+'.csv', blob);
+    toast('CSV exportado com sucesso');
+  }
+
+  function importTransactionsCSV(file){
+    const uid = getUserId(); if (!uid){ toast('Faça login primeiro','error'); return; }
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const rows = parseCSV(reader.result);
+        if (rows.length < 2){ toast('CSV vazio','error'); return; }
+        const head = rows[0].map(h=>h.trim().toLowerCase());
+        const idx = (name)=> head.indexOf(name);
+        const iDate=idx('data'), iType=idx('tipo'), iDesc=idx('descricao'),
+              iAmt=idx('valor'), iCat=idx('categoria'), iPay=idx('pagamento'), iNotes=idx('observacoes');
+        if (iDate<0 || iAmt<0 || iDesc<0){
+          toast('Cabeçalho inválido: precisa de data, descricao, valor', 'error'); return;
+        }
+        const cats = load(userKey(uid,'categories'), []);
+        const findCat = (name, type)=>{
+          if (!name) return cats.find(c=>c.type===type)?.id;
+          return cats.find(c=>c.name.toLowerCase()===name.toLowerCase())?.id
+              || cats.find(c=>c.type===type)?.id;
+        };
+        const tx = load(userKey(uid,'transactions'), []);
+        let n=0;
+        for (let r=1; r<rows.length; r++){
+          const row = rows[r];
+          const type = (iType>=0 ? (row[iType]||'').toLowerCase() : '') === 'income' ? 'income' : 'expense';
+          const amount = parseFloat(String(row[iAmt]).replace(',', '.'));
+          if (!row[iDate] || !row[iDesc] || !isFinite(amount) || amount<=0) continue;
+          tx.push({
+            id: Math.random().toString(36).slice(2,10)+Date.now().toString(36)+r,
+            transaction_date: row[iDate].trim(),
+            type, description: row[iDesc].trim(),
+            amount, category_id: findCat(iCat>=0?row[iCat]:'', type),
+            payment_method: iPay>=0 ? row[iPay] : '',
+            notes: iNotes>=0 ? row[iNotes] : '',
+            createdAt: Date.now(),
+          });
+          n++;
+        }
+        save(userKey(uid,'transactions'), tx);
+        toast(n+' transações importadas');
+        // re-render current route if possible
+        if (window.ROUTES && window.state && window.ROUTES[window.state.route]){
+          try{ window.ROUTES[window.state.route].render(); }catch{}
+        } else {
+          location.reload();
+        }
+      }catch(e){ console.error(e); toast('Erro ao importar CSV','error'); }
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function doGlobalSearch(q){
+    q = (q||'').trim().toLowerCase();
+    if (!q) return;
+    if (window.state) window.state.route = 'transactions';
+    // navigate
+    document.querySelectorAll('.nav-item').forEach(el=>{
+      if (el.dataset.route === 'transactions') el.click();
+    });
+    setTimeout(()=>{
+      const input = document.querySelector('#content input[placeholder*="Buscar"], #content input[type="search"]');
+      if (input){ input.value = q; input.dispatchEvent(new Event('input', {bubbles:true})); }
+    }, 100);
+  }
+
+  // Inject buttons into topbar once it appears
+  function injectTopbarExtras(){
+    const right = document.querySelector('.topbar .right-actions');
+    if (!right || right.querySelector('[data-extra="csv"]')) return;
+    // Search input
+    const search = ce(`
+      <div class="finzo-search" data-extra="search" style="position:relative;display:flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;gap:8px;min-width:200px;max-width:280px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b8b95" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Buscar transação..." style="background:transparent;border:none;outline:none;color:#f5f5f7;font-size:13px;flex:1;min-width:0" />
+      </div>
+    `);
+    const exportBtn = ce(`<button class="icon-btn" data-extra="csv" title="Exportar transações (CSV)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>`);
+    const importBtn = ce(`<button class="icon-btn" data-extra="csv-imp" title="Importar transações (CSV)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></button>`);
+    const fileInput = ce(`<input type="file" accept=".csv,text/csv" hidden />`);
+
+    exportBtn.addEventListener('click', exportTransactionsCSV);
+    importBtn.addEventListener('click', ()=> fileInput.click());
+    fileInput.addEventListener('change', (e)=>{
+      const f = e.target.files[0]; if (f) importTransactionsCSV(f);
+      e.target.value = '';
+    });
+    const searchInput = search.querySelector('input');
+    searchInput.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter') doGlobalSearch(searchInput.value);
+    });
+
+    // Hide search on small viewports
+    if (window.innerWidth < 720) search.style.display = 'none';
+
+    right.insertBefore(search, right.firstChild);
+    right.insertBefore(exportBtn, right.firstChild.nextSibling);
+    right.insertBefore(importBtn, exportBtn.nextSibling);
+    right.appendChild(fileInput);
+  }
+
+  // Atalho Ctrl/Cmd + K abre busca
+  document.addEventListener('keydown', (e)=>{
+    if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      const input = document.querySelector('.finzo-search input');
+      if (input){ input.focus(); input.select(); }
+    }
+  });
+
+  const obs = new MutationObserver(()=> injectTopbarExtras());
+  obs.observe(document.body, {childList:true, subtree:true});
+  setTimeout(injectTopbarExtras, 300);
+  setTimeout(injectTopbarExtras, 1200);
+
+  // Expose for debugging
+  window.finzoExtras = { exportTransactionsCSV, importTransactionsCSV };
+})();
 </script>
 </body>
 </html>
